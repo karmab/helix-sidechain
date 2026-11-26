@@ -26,23 +26,24 @@ any controller).
 A two-track setup, tested with an **Ampero Control** (with an expression
 pedal plugged in) and an RME Fireface interface:
 
-### 1. Audio track — the source signal
-
-- Create an **audio track** with its input set to your instrument's
-  interface input (**Input 3** in this rig).
-- Arm/monitor it as usual — this track carries the raw signal into the
-  project.
-
-### 2. MIDI track — Helix Stadium Native + the side chain
+### 1. MIDI track — Helix Stadium Native + the side chain
 
 - Create a **software instrument track** and insert **Helix Stadium
   Native** on it.
 - Point the track's MIDI input at your controller (e.g. **Ampero
   Control**). Program Changes from the controller switch presets, and the
   expression pedal (a plain CC message) drives parameters in the plug-in.
-- In the plug-in window header, set **Side Chain = Input → Input 3** so
-  the plug-in taps the source signal. Set it once by hand — after that,
-  this app keeps it enforced.
+- In the plug-in window header, set **Side Chain = Input → Input 3**: the
+  guitar is connected to interface **Input 3**, and this is how the
+  signal feeds the plug-in on an instrument track. Set it once by hand —
+  after that, this app keeps it enforced.
+- Add a **send** from this track to a bus (e.g. Bus 1).
+
+### 2. Audio track — record the wet signal
+
+- Create an **audio track** with its input set to that bus.
+- Arm it and it records the processed (wet) signal coming out of the
+  plug-in.
 
 ### 3. Preset switching via Program Change (channel strip performances)
 
