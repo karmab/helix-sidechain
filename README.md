@@ -1,0 +1,69 @@
+# Helix Sidechain
+
+A tiny macOS app that keeps the **side chain** of the **Helix Stadium Native**
+plug-in in **Logic Pro** locked to a chosen input (default: **Input 3**).
+
+## The problem
+
+Switching performances (channel strips) in Logic Pro via MIDI Program Change
+silently resets the plug-in's side chain to *None*, while the plug-in window
+keeps displaying the old value. You only find out when the effect is gone.
+
+## What it does
+
+The app watches every connected MIDI input. Each incoming Program Change
+triggers a re-apply of the side chain about 0.1 seconds later (after Logic
+has loaded the new performance), and the result is verified by reading the
+control back. Rapid PC bursts are coalesced into one fix.
+
+Works with any MIDI gear that sends Program Change messages (Helix, Ampero,
+any controller).
+
+## Install
+
+1. Download `HelixSidechain-0.1.zip` from the [releases] page and unzip it
+2. Move **Helix Sidechain** to your Applications folder
+3. The app is not notarized: **right-click it → Open** the first time
+4. Grant **Accessibility** permission when the app asks for it
+   (System Settings → Privacy & Security → Accessibility → add
+   *Helix Sidechain*, and launch the app *after* granting)
+5. Launch it, set your side chain input number, leave it running
+
+Requirements: macOS 13+, Logic Pro, and the Helix Stadium Native plug-in
+window open.
+
+### Notes
+
+- Each fix briefly brings Logic to the front: AppleScript can only reach
+  Logic's windows while Logic is frontmost.
+- The app is ad-hoc signed. If you rebuild it from source, remove and
+  re-add the Accessibility permission once (every build gets a new
+  signature — this is a macOS behavior, not a bug in the app).
+
+## Build from source
+
+```bash
+./build.sh
+```
+
+Requires Xcode command line tools (`swiftc`). The app icon is generated
+from `make-icon.swift` automatically if it does not exist yet.
+
+## How it works
+
+- `HelixSidechain.swift` — SwiftUI app + CoreMIDI listener
+- `fix.applescript` — the AppleScript fix engine executed in-process via
+  NSAppleScript (activates Logic, finds the plug-in window, re-applies the
+  side chain, validates)
+- `make-icon.swift` — CoreGraphics renderer for the app icon
+
+## Terminal-only variant
+
+See `cli/` for the earlier command-line toolchain (MIDI PC listener +
+one-shot fix script) that does the same job without a GUI.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+[releases]: https://github.com/karmab/helix-sidechain/releases

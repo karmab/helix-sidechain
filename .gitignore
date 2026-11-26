@@ -1,0 +1,15 @@
+# build artifacts
+make-icon
+icon.iconset/
+icon-source.png
+AppIcon.icns
+dist/
+*.zip
+
+# abandoned self-signing experiment - PRIVATE KEY MATERIAL, never commit
+dev.cnf
+dev.crt
+dev.key
+dev.p12
+
+.DS_Store
