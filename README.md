@@ -1,5 +1,7 @@
 # Helix Sidechain
 
+![Helix Sidechain](screenshot.png)
+
 A tiny macOS app that keeps the **side chain** of the **Helix Stadium Native**
 plug-in in **Logic Pro** locked to a chosen input (default: **Input 3**).
 
