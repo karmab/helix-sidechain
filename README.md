@@ -21,6 +21,39 @@ control back. Rapid PC bursts are coalesced into one fix.
 Works with any MIDI gear that sends Program Change messages (Helix, Ampero,
 any controller).
 
+## The Logic rig this was built for
+
+A two-track setup, tested with an **Ampero Control** (with an expression
+pedal plugged in) and an RME Fireface interface:
+
+### 1. Audio track — the source signal
+
+- Create an **audio track** with its input set to your instrument's
+  interface input (**Input 3** in this rig).
+- Arm/monitor it as usual — this track carries the raw signal into the
+  project.
+
+### 2. MIDI track — Helix Stadium Native + the side chain
+
+- Create a **software instrument track** and insert **Helix Stadium
+  Native** on it.
+- Point the track's MIDI input at your controller (e.g. **Ampero
+  Control**). Program Changes from the controller switch presets, and the
+  expression pedal (a plain CC message) drives parameters in the plug-in.
+- In the plug-in window header, set **Side Chain = Input → Input 3** so
+  the plug-in taps the source signal. Set it once by hand — after that,
+  this app keeps it enforced.
+
+### 3. Preset switching via Program Change (channel strip performances)
+
+- In Logic's Library, assign your **channel strip performances** (each
+  carrying its Helix Stadium Native preset) to **program change
+  numbers**.
+- Sending a PC from the controller swaps the performance. Logic resets
+  the plug-in's side chain to *None* during the swap (while the plug-in
+  window keeps displaying the old value — the bug this app works around),
+  and the app restores **Input 3** about 0.1 s later.
+
 ## Install
 
 1. Download `HelixSidechain-0.1.zip` from the [releases] page and unzip it
