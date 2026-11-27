@@ -55,6 +55,14 @@ pedal plugged in) and an RME Fireface interface:
   window keeps displaying the old value — the bug this app works around),
   and the app restores **Input 3** about 0.1 s later.
 
+### The rig in pictures
+
+![Channel strip of the MIDI track: Helix Stadium Native, side chain Input 3, send to the bus](channel-strip.png)
+
+![Performance 1 assigned to a program change](channel-performance-01.png)
+
+![Performance 2 assigned to a program change](channel-performance-02.png)
+
 ## Install
 
 1. Download `HelixSidechain-0.1.zip` from the [releases] page and unzip it
