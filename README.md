@@ -7,9 +7,19 @@ plug-in in **Logic Pro** locked to a chosen input (default: **Input 3**).
 
 ## The problem
 
-Switching performances (channel strips) in Logic Pro via MIDI Program Change
-silently resets the plug-in's side chain to *None*, while the plug-in window
-keeps displaying the old value. You only find out when the effect is gone.
+**Helix Stadium Native has no native MIDI Program Change handling.**
+Program Change is *the* common way to switch presets from a foot
+controller, but the plug-in itself ignores PC messages. In Logic you are
+left with two workarounds:
+
+- switch **snapshots** inside the plug-in via CC messages, or
+- assign **channel strip performances** (each carrying its preset) to
+  program change numbers, and switch presets with PC that way
+
+The performance route is the flexible one — but swapping a performance
+via MIDI Program Change silently resets the plug-in's side chain to
+*None*, while the plug-in window keeps displaying the old value. You only
+find out when the signal is gone. That is what this app fixes.
 
 ## What it does
 
