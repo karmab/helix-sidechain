@@ -104,18 +104,24 @@ final class AppState: ObservableObject {
         UserDefaults.standard.register(defaults: [
             "inputNumber": 3,
             "pcFilter": "",
+            "ignoredPCs": "",
             "launchAtLogin": false,
         ])
         // NOTE: no work that touches AppState.shared here - the singleton is
         // still initializing and re-entering it deadlocks (start() is called
         // from ContentView.onAppear instead).
-        logLine("Helix Sidechain 1.0 - watching for MIDI Program Changes")
+        logLine("Helix Sidechain 0.2 - watching for MIDI Program Changes")
     }
 
     // Settings are read live so the UI can change them any time
     var inputNumber: Int { UserDefaults.standard.integer(forKey: "inputNumber") }
     var pcFilter: Set<Int> {
         let raw = UserDefaults.standard.string(forKey: "pcFilter") ?? ""
+        return Set(raw.split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) })
+    }
+
+    var ignoredPCs: Set<Int> {
+        let raw = UserDefaults.standard.string(forKey: "ignoredPCs") ?? ""
         return Set(raw.split(separator: ",").compactMap { Int($0.trimmingCharacters(in: .whitespaces)) })
     }
 
@@ -193,6 +199,10 @@ final class AppState: ObservableObject {
 
     func handlePC(program: Int, source: String) {
         // called from the MIDI thread
+        if ignoredPCs.contains(program) {
+            log("MIDI Program Change \(program) from \(source) ignored (on the ignore list)")
+            return
+        }
         if !pcFilter.isEmpty && !pcFilter.contains(program) { return }
         DispatchQueue.main.async { self.pcCount += 1 }
         log("MIDI Program Change \(program) received from \(source)")
@@ -241,6 +251,7 @@ struct ContentView: View {
     @ObservedObject private var state = AppState.shared
     @AppStorage("inputNumber") private var inputNumber: Int = 3
     @AppStorage("pcFilter") private var pcFilter: String = ""
+    @AppStorage("ignoredPCs") private var ignoredPCs: String = ""
     @AppStorage("launchAtLogin") private var launchAtLogin: Bool = false
 
     var body: some View {
@@ -280,6 +291,7 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Stepper("Side chain: Input \(inputNumber)", value: $inputNumber, in: 1...16)
                     TextField("Program Changes to react to (e.g. 1,2,5 - empty = all)", text: $pcFilter)
+                    TextField("Never react to these (e.g. 45 - in-plug toggles like wah on/off)", text: $ignoredPCs)
                     Toggle("Launch at Login", isOn: Binding(
                         get: { launchAtLogin },
                         set: { newValue in

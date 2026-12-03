@@ -64,6 +64,9 @@ pedal plugged in) and an RME Fireface interface:
   the plug-in's side chain to *None* during the swap (while the plug-in
   window keeps displaying the old value — the bug this app works around),
   and the app restores **Input 3** about 0.1 s later.
+- Program Changes that only toggle things **inside** the plug-in (e.g. a
+  wah on/off mapped to PC 45) should go on the app's **ignore list**
+  (*Never react to these*) so they don't trigger a side chain re-apply.
 
 ### The rig in pictures
 
